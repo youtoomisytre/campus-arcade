@@ -1,0 +1,1 @@
+{"tiers":[250,450,800,1400,2500],"unit":"Punkte","note":"No endless bot data; from core/endless.js (score = sum of Fit % x streak factor +10 %/round, one joker) with the sensible bot's Fit ~75 %: about 3, 5, 8, 12 and 17 rounds in a row."}

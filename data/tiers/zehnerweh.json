@@ -1,0 +1,1 @@
+{"tiers":[6000,15000,27000,50000,100000],"unit":"Punkte","note":"From tools/sim.mjs --endless (60 seeds): casual median 6628, good median 26753, sharp median 51039 (p90 288243); bronze = casual, gold = good, diamond = twice the sharp median."}

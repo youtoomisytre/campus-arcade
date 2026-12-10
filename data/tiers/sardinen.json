@@ -1,0 +1,1 @@
+{"tiers":[150,350,750,1050,1400],"unit":"Leute in der U2","note":"tools/sim.mjs: ca. 50-65 Leute pro Linie; casual-Bot scheitert meist im 2.-3. Durchgang (ca. 350-650), good-Bot im 4.-5. (ca. 1000), expert übersteht 25 Linien (über 1300)"}

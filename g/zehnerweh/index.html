@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1f5fe0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Zehnerweh · Mehr oder weniger?</title>
+<meta name="description" content="Kostet das mehr oder weniger? Das Preis-Ratespiel übers Studentenbudget: Mensa-Menü gegen Clubnacht, zehn Level und ein Dauerauftrag ohne Ende. Direkt im Browser spielen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zehnerweh · Mehr oder weniger?">
+<meta property="og:description" content="Mensa: zu teuer. Clubnacht: passt. Errate, was mehr kostet, und behalte deine drei Zehner.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f5fe0'/%3E%3Cpolygon points='32,3 38,14 50,6 49,19 62,19 54,30 63,39 50,42 55,56 42,50 36,62 29,51 17,59 18,45 4,44 13,33 3,22 17,20 14,7 26,13' fill='%2314110f' transform='translate(2 2)'/%3E%3Cpolygon points='32,3 38,14 50,6 49,19 62,19 54,30 63,39 50,42 55,56 42,50 36,62 29,51 17,59 18,45 4,44 13,33 3,22 17,20 14,7 26,13' fill='%23ffd91a' stroke='%2314110f' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M19 21h25l-15 20h15v6H18l15-20H19z' fill='%23f0352b' stroke='%2314110f' stroke-width='2.6' stroke-linejoin='round' transform='rotate(-8 32 34)'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    touch-action: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    /* outside the column: dark blue halftone */
+    background:
+      radial-gradient(circle, rgba(76, 140, 255, .16) 1.3px, transparent 1.9px) 0 0 / 10px 10px,
+      radial-gradient(circle, rgba(76, 140, 255, .09) 1.3px, transparent 1.9px) 5px 5px / 10px 10px,
+      radial-gradient(ellipse at 50% 40%, #12307a 0%, #0b1d4d 55%, #060f2b 100%);
+    background-color: #0b1d4d;
+  }
+  /* the game column: whole viewport on phones, a centred portrait column (0.6 × height) on wide windows */
+  #stage {
+    position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto;
+    width: min(100vw, 60vh); width: min(100vw, 60dvh); height: 100vh; height: 100dvh;
+    overflow: hidden; container-type: size; background: #1f5fe0; contain: strict;
+  }
+  @media (min-aspect-ratio: 61/100) {
+    #stage { box-shadow: 0 0 0 4px #14110f, 0 0 0 9px #ffd91a, 0 0 0 13px #14110f, 0 20px 80px rgba(0, 0, 0, .6); }
+  }
+  #play { position: absolute; inset: 0; z-index: 1; }
+  #ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  #boot {
+    position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 24px; text-align: center; color: #fff;
+    background: radial-gradient(circle, rgba(255, 255, 255, .22) 1.2px, transparent 1.8px) 0 0 / 8px 8px,
+                repeating-conic-gradient(from 0deg at 50% 42%, #1f5fe0 0 9deg, #1746b8 9deg 18deg);
+    font: 800 17px/1.35 "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  }
+  #boot b {
+    display: inline-block; padding: 14px 26px 12px; transform: rotate(-6deg); background: #ffd91a; color: #f0352b;
+    border: 4px solid #14110f; border-radius: 14px; box-shadow: 6px 7px 0 #14110f;
+    font: italic 900 clamp(34px, 12vw, 64px)/1 Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+    -webkit-text-stroke: 5px #14110f; paint-order: stroke fill; letter-spacing: .01em;
+  }
+  #boot i { font-style: normal; padding: 8px 16px; background: #fff; color: #14110f; border: 3px solid #14110f; border-radius: 10px; box-shadow: 4px 4px 0 #14110f; max-width: 320px; }
+  #boot .coin { width: 34px; height: 34px; border-radius: 50%; background: #ffd91a; border: 3px solid #14110f; animation: bootspin .8s linear infinite; }
+  #boot.failed .coin { display: none; }
+  @keyframes bootspin { 50% { transform: scaleX(.15); } }
+  #debug { position: absolute; left: 4px; bottom: 4px; z-index: 20; pointer-events: none; font: 700 10px/1.3 monospace; color: #fff; background: rgba(0, 0, 0, .7); padding: 3px 5px; border-radius: 3px; white-space: pre; }
+</style>
+  <script type="module" crossorigin src="./assets/index-DDMur1AV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJrl_8Rc.css">
+</head>
+<body>
+<div id="stage">
+  <div id="play"></div>
+  <div id="ui"></div>
+  <div id="boot"><b>ZEHNERWEH</b><div class="coin"></div><i id="bootmsg">Das Börserl geht auf …</i></div>
+</div>
+<noscript><div style="position:fixed;inset:0;z-index:30;display:grid;place-content:center;padding:24px;text-align:center;background:#1f5fe0;color:#fff;font:800 18px sans-serif">Zehnerweh braucht JavaScript.</div></noscript>
+<script>
+  // if the module never comes up (old browser, a broken file), the boot screen says so instead of spinning forever
+  setTimeout(function () {
+    if (window.__game && window.__game.ready) return;
+    var b = document.getElementById('boot'), m = document.getElementById('bootmsg');
+    if (b && m) { b.className = 'failed'; m.textContent = 'Das Börserl klemmt: Zehnerweh startet hier nicht. Bitte die Seite neu laden oder einen anderen Browser nehmen.'; }
+  }, 12000);
+</script>
+</body>
+</html>

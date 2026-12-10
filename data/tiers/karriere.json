@@ -1,0 +1,1 @@
+{"tiers":[5000,15000,40000,90000,180000],"unit":"Punkte","note":"tools/sim.mjs --endless: casual-Bot p10/p50/p90 = 1.800/32.000/153.000, good-Bot Median 51.000, p90 409.000"}

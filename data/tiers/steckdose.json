@@ -1,0 +1,1 @@
+{"tiers":[2000,4500,8000,25000,60000],"unit":"Punkte","note":"From tools/sim.mjs --endless (60 runs): slow median 2050 (7 boards), medium 6676 (17), fast 72429 (28); bronze = slow, gold = just above medium, diamond below the fast median."}

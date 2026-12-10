@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Campus Arcade</title>
+  <meta name="description" content="Zwölf Mini-Games vom Campus. Spielen, Sterne holen, Punkte sammeln.">
+  <meta name="theme-color" content="#ffc61a">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/deploy.js"></script>
+  <script src="js/config.js"></script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body class="home facets">
+  <a class="skip" href="#main">Zu den Spielen</a>
+  <header id="nav" class="topbar"></header>
+  <main id="main">
+    <h1 class="sr-only">Campus Arcade: alle Spiele</h1>
+    <ul class="wall" id="wall" aria-label="Spiele"></ul>
+    <p class="wall-empty" id="wall-empty" hidden>Kein Spiel gefunden.</p>
+    <p class="wall-foot">
+      <span class="chip">Heute <b id="today">0</b> Punkte</span>
+      <span class="chip">Diese Woche <b id="week">0</b> Punkte</span>
+    </p>
+  </main>
+  <script>addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });</script>
+</body>
+</html>

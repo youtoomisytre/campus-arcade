@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F7A8C4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Rizz-Story · Lies ihre Karte</title>
+<meta name="description" content="Ein Visual-Novel-Minigame vom WU-Campus: Lies ihr Profil, nimm die Zeile, die zu ihr passt, und hoff, dass sie lacht. Zehn Level, dann Speed-Dating in der Mensa. Direkt im Browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rizz-Story · Lies ihre Karte">
+<meta property="og:description" content="Lies ihr Profil. Nimm die Zeile, die zu IHR passt. Buzzwords ziehen nicht. Sie hat immer das letzte Wort.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFE3EC'/%3E%3Cpath d='M32 53 28.4 49.7C15.6 38.1 8 31.2 8 22.8 8 16 13.3 10.7 20.1 10.7c3.8 0 7.5 1.8 9.9 4.6 2.4-2.8 6.1-4.6 9.9-4.6C46.7 10.7 52 16 52 22.8c0 8.4-7.6 15.3-20.4 26.9z' transform='translate(2 2)' fill='%23E0457B' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #f6c9da;
+    touch-action: none; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* wide window: soft blossom backdrop at the sides (main.js sets --gx / --gw / --bd and the class is-column) */
+  body { background: radial-gradient(ellipse at 20% 10%, #fff0f5 0%, transparent 55%), radial-gradient(ellipse at 85% 85%, #d6efff 0%, transparent 60%), linear-gradient(160deg, #ffd3e2 0%, #f7bdd3 45%, #bfe3ff 100%); }
+  #backdrop { position: fixed; inset: -40px; z-index: 0; background-size: cover; background-position: center; background-image: var(--bd, none); filter: blur(22px) saturate(1.15) brightness(1.05); opacity: .85; display: none; }
+  html.is-column #backdrop { display: block; }
+  #stage { position: fixed; top: 0; bottom: 0; left: var(--gx, 0px); width: var(--gw, 100%); overflow: hidden; z-index: 1;
+    background: linear-gradient(180deg, #cdeaff 0%, #ffe3ec 60%, #ffd0e0 100%); contain: strict; }
+  html.is-column #stage { box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 24px 80px rgba(120, 30, 80, .35); border-radius: 0; }
+  #play { position: absolute; inset: 0; z-index: 1; }
+  #ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  #boot { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 24px; text-align: center; color: #7a2350; transition: opacity .35s ease;
+    background: radial-gradient(ellipse at 50% 30%, #fff5f9 0%, transparent 60%), linear-gradient(170deg, #ffd3e2 0%, #ffe9f1 45%, #cdeaff 100%);
+    font: 700 16px/1.35 "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif; }
+  #boot b { font: italic 900 clamp(38px, 13vw, 64px)/1 "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif; color: #fff; letter-spacing: -.01em;
+    paint-order: stroke fill; -webkit-text-stroke: 7px #c22a66; text-shadow: 0 5px 0 #8e1b4a, 0 10px 24px rgba(142, 27, 74, .35); }
+  #boot svg { width: 46px; height: 46px; animation: bootbeat 1.1s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(142,27,74,.3)); }
+  #boot i { font-style: normal; opacity: .85; }
+  #boot.failed svg { animation: none; opacity: .5; }
+  #boot.failed i { max-width: 300px; }
+  #boot.gone { opacity: 0; pointer-events: none; }
+  @keyframes bootbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.16); } 30% { transform: scale(.98); } 45% { transform: scale(1.1); } }
+  #debug { position: absolute; left: 4px; bottom: 4px; z-index: 20; pointer-events: none; font: 700 10px/1.3 monospace; color: #fff;
+    background: rgba(60,10,40,.75); padding: 3px 5px; border-radius: 3px; white-space: pre; }
+</style>
+  <script type="module" crossorigin src="./assets/index-CqjttfGK.js"></script>
+</head>
+<body>
+<div id="backdrop"></div>
+<div id="stage">
+  <div id="play"></div>
+  <div id="ui"></div>
+  <div id="boot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#E0457B" stroke="#fff" stroke-width="1.6"/></svg>
+    <b>Rizz-Story</b>
+    <i id="bootmsg">Karte wird gemischt …</i>
+  </div>
+</div>
+<noscript><div style="position:fixed;inset:0;z-index:30;display:grid;place-content:center;padding:24px;text-align:center;background:#ffe3ec;color:#7a2350;font:700 18px system-ui,sans-serif">Rizz-Story braucht JavaScript.</div></noscript>
+</body>
+</html>

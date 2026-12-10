@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#020a05">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Ersti-Röntgen · Die Semmel bleibt draußen</title>
+<meta name="description" content="Du bist der Röntgenscanner am Eingang der Bib. Finde, was nicht hinein darf: Leberkässemmel, Wasserkocher, Schlafsack. Zehn Schichten und eine Endlos-Schicht, direkt im Browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ersti-Röntgen · Die Semmel bleibt draußen">
+<meta property="og:description" content="Taschenkontrolle am Eingang der Bib. Finde, was nicht hinein darf. Direkt im Browser spielen.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23020a05'/%3E%3Crect x='5' y='5' width='54' height='54' rx='8' fill='none' stroke='%2339ff7a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='33' r='15' fill='none' stroke='%23ff3b30' stroke-width='3.5'/%3E%3Cpath d='M32 12v10M32 44v10M11 33h10M43 33h10' stroke='%23ff3b30' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='33' rx='9' ry='6' fill='%23ff9a2e'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #010503;
+    touch-action: none; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* wide window: the game is a centred portrait column (main.js sets --gx / --gw); outside: a dark control room wall */
+  html.is-column body {
+    background:
+      linear-gradient(rgba(57,255,122,.035) 1px, transparent 1px) 0 0 / 100% 28px,
+      linear-gradient(90deg, rgba(57,255,122,.035) 1px, transparent 1px) 0 0 / 28px 100%,
+      radial-gradient(ellipse at 50% 45%, #07140c 0%, #020a05 55%, #010503 100%);
+  }
+  #stage { position: fixed; top: 0; bottom: 0; left: var(--gx, 0px); width: var(--gw, 100%); overflow: hidden; background: #020a05; contain: strict; }
+  html.is-column #stage { box-shadow: 0 0 0 2px #0b2a17, 0 0 0 5px #030e07, 0 0 0 7px #124023, 0 0 80px rgba(57,255,122,.12), 0 18px 70px rgba(0,0,0,.7); }
+  #gl, #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #gl { z-index: 1; }
+  #fx { z-index: 2; touch-action: none; }
+  #ui { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  #boot { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 24px; background: #020a05; color: #39ff7a; text-align: center;
+    font: 700 13px/1.5 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+  #boot b { font-size: clamp(26px, 9vw, 44px); letter-spacing: .06em; line-height: 1.05; text-shadow: 0 0 14px rgba(57,255,122,.7); }
+  #boot .bar { width: min(240px, 60%); height: 8px; border: 1px solid #39ff7a; padding: 1px; box-sizing: border-box; }
+  #boot .bar i { display: block; height: 100%; width: 4%; background: #39ff7a; box-shadow: 0 0 8px #39ff7a; transition: width .2s; }
+  #boot.failed { color: #ff5a4f; text-transform: none; letter-spacing: 0; }
+  #boot.failed .bar { display: none; }
+  #debug { position: absolute; left: 4px; bottom: 4px; z-index: 20; pointer-events: none; font: 700 10px/1.3 monospace; color: #fff;
+    background: rgba(0,0,0,.7); padding: 3px 5px; border-radius: 3px; white-space: pre; }
+</style>
+  <script type="module" crossorigin src="./assets/index-DoTlc5AY.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="ui"></div>
+  <div id="boot"><b>ERSTI-<br>RÖNTGEN</b><span id="bootmsg">X-SCAN v1.4 · Systemstart …</span><div class="bar"><i id="bootbar"></i></div></div>
+</div>
+<noscript><div style="position:fixed;inset:0;z-index:30;display:grid;place-content:center;padding:24px;text-align:center;background:#020a05;color:#39ff7a;font:700 16px monospace">Ersti-Röntgen braucht JavaScript.</div></noscript>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rangliste · Campus Arcade</title>
+  <meta name="theme-color" content="#ffc61a">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/deploy.js"></script>
+  <script src="js/config.js"></script>
+  <script type="module" src="js/board.js"></script>
+</head>
+<body class="facets">
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header id="nav" class="topbar"></header>
+  <main id="main" class="page">
+    <h1>Rangliste</h1>
+    <div class="switch">
+      <div role="group" aria-label="Zeitraum">
+        <button type="button" data-p="day" aria-pressed="false">TAG</button>
+        <button type="button" data-p="week" aria-pressed="true">WOCHE</button>
+        <button type="button" data-p="month" aria-pressed="false">MONAT</button>
+      </div>
+    </div>
+    <p class="countdown" id="countdown">&nbsp;</p>
+    <div class="board">
+      <div>
+        <section class="card" aria-labelledby="h-rows">
+          <h2 id="h-rows" class="sr-only">Platzierung</h2>
+          <ol class="rows" id="rows"></ol>
+          <p class="myrank" id="myrank" hidden></p>
+        </section>
+        <section class="card sub" aria-labelledby="h-games">
+          <h2 id="h-games">Punkte pro Spiel</h2>
+          <ul class="list" id="games"></ul>
+        </section>
+      </div>
+      <aside class="card board-side" aria-labelledby="h-side">
+        <h2 id="h-side">Deine Woche</h2>
+        <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6a00" d="M12.3 2c.4 3-1.3 4.6-2.8 6.2C8 9.8 6.5 11.5 6.5 14.3A5.6 5.6 0 0 0 12 20a5.6 5.6 0 0 0 5.5-5.7c0-2.3-1-3.9-2-5.1-.2 1.3-.8 2.3-1.8 2.9.4-3.6-.4-7-1.4-10.1z"/><path fill="#ffc61a" d="M12 20a3 3 0 0 1-3-3.1c0-1.9 1.6-2.8 2.4-4.6.9 1.2 3.6 2.4 3.6 4.7A3 3 0 0 1 12 20z"/></svg>
+        <div class="big-pts"><span id="side-pts">0</span> Punkte</div>
+        <p id="side-streak" class="muted">&nbsp;</p>
+        <h3>Boni</h3>
+        <ul class="list" id="bonus"></ul>
+      </aside>
+    </div>
+    <p class="note" id="note">Die gemeinsame Rangliste startet bald. Bis dahin sammelst du schon Punkte.</p>
+  </main>
+  <script>addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });</script>
+</body>
+</html>

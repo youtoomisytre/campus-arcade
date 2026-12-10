@@ -1,0 +1,1 @@
+{"tiers":[5000,15000,30000,70000,150000],"unit":"Punkte","note":"From tools/sim.mjs endless (100 seeds): slow median 5322, medium 27672, fast 178421; bronze = slow bot, gold = medium bot, diamond below the fast bot's median."}
