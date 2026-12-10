@@ -15,10 +15,10 @@ export const GAMES = [
   { id: 'roentgen', name: 'Ersti-Röntgen', tag: 'Die Semmel bleibt draußen', path: '../roentgen/dist/index.html', saveKey: 'roentgen:save', side: 'dark' },
   { id: 'zehnerweh', name: 'Zehnerweh', tag: 'Mehr oder weniger?', path: '../zehnerweh/dist/index.html', saveKey: 'zehnerweh:save', side: 'light' },
   { id: 'steckdose', name: 'Letzte Steckdose', tag: 'Akku bei 3 %', path: '../steckdose/dist/index.html', saveKey: 'steckdose:save', side: 'dark' },
+  { id: 'flipper', name: 'ECTS-Flipper', tag: '180 ECTS mit einer Kugel', path: '../flipper/dist/index.html', saveKey: 'flipper:save', side: 'dark' },
 ];
 // Tiles shown greyed with a lock ("Bald"): games that are planned but not built.
 export const SOON = [
-  { id: 'flipper', name: 'ECTS-Flipper' },
   { id: 'turm', name: 'Turmbau zu Bib' },
   { id: 'soon2', name: 'Bald' },
   { id: 'soon3', name: 'Bald' },
