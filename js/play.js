@@ -1,8 +1,12 @@
-// Play page: one game in an iframe, side art around it, result hook -> points -> toast.
-import { ICONS, fmt } from './nav.js';
+// Play page: one game in an iframe, side art around it, result hook -> points -> one slim line (js/runline.js).
+import { ICONS } from './nav.js';
+import { initChip } from './chip.js';
 import { loadRegistry, gameUrl, sideUrl, probeImage } from './paths.js';
-import { load, save, applyResult, totals } from './points.js';
+import { load, save, applyResult } from './points.js';
+import { runLine } from './progress.js';
+import { initRunLine } from './runline.js';
 import { queue, flush } from './online.js';
+import { startPresence } from './presence.js';
 
 flush();
 
@@ -35,33 +39,17 @@ function start(game) {
   frame.title = `Spiel: ${game.name}`;
   frame.src = gameUrl(game);
 
-  const todayEl = document.getElementById('today');
-  const weekEl = document.getElementById('week');
-  const updatePill = (state) => {
-    const t = totals(state, new Date());
-    todayEl.textContent = `+${fmt(t.day)}`;
-    weekEl.textContent = fmt(t.week);
-  };
-  updatePill(load());
-
-  const toastEl = document.getElementById('toast');
-  let toastTimer = 0;
-  const showToast = (events) => {
-    const sum = events.reduce((n, e) => n + (Number(e.pts) || 0), 0);
-    if (sum <= 0) return;
-    const lines = events.map((e) => e.kind === 'stars' || e.kind === 'endless' ? e.text : `${e.text} +${fmt(e.pts)}`);
-    toastEl.innerHTML = '';
-    const b = document.createElement('b');
-    b.textContent = `+${fmt(sum)} Punkte · ${game.name}`;
-    const s = document.createElement('span');
-    s.textContent = lines.join(' · ');
-    toastEl.append(b, s);
-    toastEl.classList.remove('show');
-    void toastEl.offsetWidth; // restart the slide-in
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
-  };
+  const chip = initChip({ play: true }); // name, "Heute" and "Woche" in one pill; follows other tabs by itself
+  startPresence(game.id);
+  const line = initRunLine(frame);
+  // A tap into the game closes the card like a tap anywhere else (only possible while the game is same-origin).
+  // It also sends the line away: whoever taps after a run has read the result and starts the next one.
+  frame.addEventListener('load', () => {
+    try {
+      frame.contentWindow.addEventListener('pointerdown', () => { chip.close(); line.leave(); }, true);
+      frame.contentWindow.addEventListener('keydown', line.leave, true);
+    } catch { /* other origin */ }
+  });
 
   addEventListener('message', (e) => {
     if (!frame.contentWindow || e.source !== frame.contentWindow) return;
@@ -70,16 +58,14 @@ function start(game) {
     if (d.game !== game.id) console.warn(`[arcade] Ergebnis mit game="${d.game}" in ${game.id}: als ${game.id} gewertet`);
     const msg = { ...d, game: game.id };
     const now = new Date();
-    const { state, events } = applyResult(load(), msg, now, registry);
-    if (events.length) save(state);
+    const before = load();
+    const { state, events } = applyResult(before, msg, now, registry);
+    if (state !== before) save(state); // also without points: a new record is kept
     // The server recounts every result itself (section 7.1), so it gets each accepted one.
-    if (queue(msg, now.getTime())) flush();
-    if (!events.length) return;
-    updatePill(state);
-    showToast(events);
+    if (queue(msg, now.getTime())) flush().then(chip.render);
+    if (events.length) chip.render();
+    line.show(runLine({ before, state, events, msg, game, now }));
   });
 
-  // Another tab may have earned points meanwhile.
-  addEventListener('storage', (e) => { if (e.key === 'arcade:v1') updatePill(load()); });
   addEventListener('pagehide', () => { flush(); });
 }

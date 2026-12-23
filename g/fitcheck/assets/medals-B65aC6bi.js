@@ -1,0 +1,1 @@
+const t=[{name:"Bronze",at:300,color:"#b9763f"},{name:"Silber",at:800,color:"#8f98a3"},{name:"Gold",at:1500,color:"#c9a348"},{name:"Platin",at:2300,color:"#5fa39b"},{name:"Diamant",at:3200,color:"#5a8fd0"}],l=o=>t.find(a=>o<a.at)||null,e=o=>{let a=null;for(const n of t)o>=n.at&&(a=n);return a};export{t as MEDALS,e as medalOf,l as nextMedal};

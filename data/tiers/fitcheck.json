@@ -1,1 +1,1 @@
-{"tiers":[250,450,800,1400,2500],"unit":"Punkte","note":"No endless bot data; from core/endless.js (score = sum of Fit % x streak factor +10 %/round, one joker) with the sensible bot's Fit ~75 %: about 3, 5, 8, 12 and 17 rounds in a row."}
+{"tiers":[300,800,1500,2300,3200],"unit":"Punkte","note":"2026-12-23, round 3 (bot simulation): sensible bot median 1933 points, 15 days, about 9 minutes; a careless bot lasts about 1 day. Same numbers in games/fitcheck/src/data/medals.js."}

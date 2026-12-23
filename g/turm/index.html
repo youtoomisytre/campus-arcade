@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#E9CBC9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Turmbau zu WU</title>
+<meta name="description" content="Zehn Gebäude, eine Torte, ein Daumen. Bau den Campus Stock für Stock. Keine Statik-Vorlesung nötig.">
+<meta property="og:title" content="Turmbau zu WU">
+<meta property="og:description" content="Zehn Gebäude, eine Torte, ein Daumen. Bau den Campus Stockwerk für Stockwerk.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #E9CBC9; overflow: hidden; overscroll-behavior: none;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #side { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #game { position: fixed; display: block; touch-action: none; outline: none; }
+  #boot { position: fixed; left: 0; right: 0; top: 44%; text-align: center; color: #3B1D14; pointer-events: none;
+    font: 900 22px/1.3 "Helvetica Neue", Arial, Roboto, sans-serif; letter-spacing: .02em; }
+  #boot.failed { color: #9E2347; font-size: 16px; }
+  #safe { position: fixed; visibility: hidden; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0; }
+</style>
+  <script type="module" crossorigin src="./assets/index-CF86RToF.js"></script>
+</head>
+<body>
+<canvas id="side" aria-hidden="true"></canvas>
+<canvas id="game" tabindex="0" aria-label="Turmbau zu WU"></canvas>
+<div id="safe"></div>
+<div id="boot">Torte wird angerichtet …</div>
+</body>
+</html>

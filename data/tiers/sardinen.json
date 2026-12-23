@@ -1,1 +1,1 @@
-{"tiers":[150,350,750,1050,1400],"unit":"Leute in der U2","note":"tools/sim.mjs: ca. 50-65 Leute pro Linie; casual-Bot scheitert meist im 2.-3. Durchgang (ca. 350-650), good-Bot im 4.-5. (ca. 1000), expert übersteht 25 Linien (über 1300)"}
+{"tiers":[100,200,450,800,1250],"unit":"Leute in der U2","note":"2026-12-23, dangerous endless (tools/sim.mjs medians): casual bot 207 people in 3.4 min, good bot 829 in 9.2 min; same numbers stand in the end card of the game"}

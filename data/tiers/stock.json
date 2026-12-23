@@ -1,1 +1,1 @@
-{"tiers":[4000,12000,30000,55000,90000],"unit":"Punkte","note":"tools/simtest.mjs Endlos: 0,9-s-Bot ca. 1.500 in 24 s, 0,45-s-Bot ca. 60.000 in 4:30, 0,30-s-Bot ca. 140.000; Diamant unter dem schnellen Bot"}
+{"tiers":[10000,25000,50000,100000,150000],"unit":"Punkte","note":"2026-12-23, round 3 (tools/simtest.mjs, 15 runs each, medians): slow 23300 (3:00), average 46800 (4:37), fast 112300 (8:22). Same numbers in the end card of the game."}

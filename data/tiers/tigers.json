@@ -1,1 +1,1 @@
-{"tiers":[50,150,300,550,900],"unit":"Punkte","note":"From tools/simtest.mjs endless bots (8 runs each): slow median ~57, mid median ~290, fast 605-986; bronze = slow bot, gold = mid bot, diamond = top of the fast bot."}
+{"tiers":[60,180,380,750,1250],"unit":"Punkte","note":"2026-12-23, round 3 (tools/simtest.mjs endless bots): slow median about 60, mid about 365, fast about 1200; bronze = slow, gold = mid, diamond = fast bot. Same numbers in games/tigers/src/levels.js (MEDALS)."}

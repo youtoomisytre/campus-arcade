@@ -21,8 +21,9 @@ export function probeImage(url) {
   });
 }
 
-/** Registry with endless tiers from data/tiers/<id>.json where present (404 or bad JSON tolerated). */
+/** Registry with endless tiers from data/tiers/<id>.json and level counts from data/levels.json (404 or bad JSON tolerated). */
 export async function loadRegistry() {
+  const counts = fetch('data/levels.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const tiers = await Promise.all(GAMES.map(async (g) => {
     try {
       const r = await fetch(`data/tiers/${g.id}.json`, { cache: 'no-cache' });
@@ -31,5 +32,6 @@ export async function loadRegistry() {
       return Array.isArray(j.tiers) && j.tiers.length === 5 && j.tiers.every((n) => typeof n === 'number') ? j.tiers : null;
     } catch { return null; }
   }));
-  return GAMES.map((g, i) => (tiers[i] ? { ...g, tiers: tiers[i] } : { ...g }));
+  const levels = (await counts) || {};
+  return GAMES.map((g, i) => ({ ...g, levels: Number.isInteger(levels[g.id]) ? levels[g.id] : 0, ...(tiers[i] ? { tiers: tiers[i] } : {}) }));
 }

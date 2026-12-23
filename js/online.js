@@ -163,5 +163,22 @@ export async function fetchBoard(period) {
   } catch { return { ok: false }; }
 }
 
+/**
+ * "I am here" (section 7.7). Resolves { ok: true, online, games: { [id]: n } } or { ok: false } on any failure or
+ * without a server. `online` counts this player too, so it is at least 1.
+ */
+export async function ping(game = null) {
+  try {
+    if (!enabled()) return { ok: false, off: true };
+    const { status, data } = await post('/v1/ping', game ? { id: load().id, game } : { id: load().id });
+    if (status !== 200 || !data || data.ok !== true || int(data.online) < 1) return { ok: false };
+    const games = {};
+    if (data.games && typeof data.games === 'object') {
+      for (const [g, n] of Object.entries(data.games)) if (int(n) > 0) games[g] = int(n);
+    }
+    return { ok: true, online: int(data.online), games };
+  } catch { return { ok: false }; }
+}
+
 // Try again when the device comes back online.
 try { if (typeof addEventListener === 'function') addEventListener('online', () => { flush(); }); } catch { /* ignore */ }

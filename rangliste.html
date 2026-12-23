@@ -15,6 +15,11 @@
   <header id="nav" class="topbar"></header>
   <main id="main" class="page">
     <h1>Rangliste</h1>
+    <section class="card records" id="records" aria-labelledby="h-records" hidden>
+      <h2 id="h-records">Deine Rekorde</h2>
+      <p class="muted" id="records-note"></p>
+      <ul class="recs" id="recs"></ul>
+    </section>
     <div class="switch">
       <div role="group" aria-label="Zeitraum">
         <button type="button" data-p="day" aria-pressed="false">TAG</button>
@@ -25,7 +30,7 @@
     <p class="countdown" id="countdown">&nbsp;</p>
     <div class="board">
       <div>
-        <section class="card" aria-labelledby="h-rows">
+        <section class="card" id="ranks" aria-labelledby="h-rows">
           <h2 id="h-rows" class="sr-only">Platzierung</h2>
           <ol class="rows" id="rows"></ol>
           <p class="myrank" id="myrank" hidden></p>
@@ -44,7 +49,6 @@
         <ul class="list" id="bonus"></ul>
       </aside>
     </div>
-    <p class="note" id="note">Die gemeinsame Rangliste startet bald. Bis dahin sammelst du schon Punkte.</p>
   </main>
   <script>addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });</script>
 </body>

@@ -1,6 +1,6 @@
-// The floating menu pill, shared by all pages.
+// The floating menu pill, shared by all pages. The name chip next to it is js/chip.js.
 // initNav({ page, sort, onSort, onSearch }) renders into <header id="nav">.
-// On the home page flame/sparkle call onSort('beliebt'|'neu'|null) and the search field calls onSearch(text);
+// On the home page flame/sparkle call onSort('deine'|'neu'|null) and the search field calls onSearch(text);
 // on other pages they lead to index.html?sort=... / index.html?q=...
 import { SITE } from '../data/games.js';
 
@@ -26,7 +26,7 @@ export function initNav({ page = '', sort = null, onSort = null, onSearch = null
     <nav class="pill" aria-label="Hauptmenü">
       <a class="wordmark" href="index.html"${home ? ' aria-current="page"' : ''}>${SITE.name}</a>
       <span class="pill-sep" aria-hidden="true"></span>
-      ${sortBtn('beliebt', 'flame', 'Beliebt')}
+      ${sortBtn('deine', 'flame', 'Deine Spiele')}
       ${sortBtn('neu', 'sparkle', 'Neu')}
       <a class="pill-btn" href="rangliste.html" title="Rangliste" aria-label="Rangliste"${page === 'board' ? ' aria-current="page"' : ''}>${ICONS.trophy}</a>
       <form class="pill-search" role="search" action="index.html">
@@ -34,7 +34,7 @@ export function initNav({ page = '', sort = null, onSort = null, onSearch = null
         <input id="q" name="q" type="search" placeholder="Spiel suchen" autocomplete="off" enterkeyhint="search">
       </form>
       <button type="button" class="pill-btn" data-search aria-expanded="false" aria-controls="q" title="Suche" aria-label="Suche">${ICONS.search}</button>
-      <a class="pill-btn" href="profil.html" title="Profil" aria-label="Profil"${page === 'profile' ? ' aria-current="page"' : ''}>${ICONS.person}</a>
+      <a class="pill-btn pill-profile" href="profil.html" title="Profil" aria-label="Profil"${page === 'profile' ? ' aria-current="page"' : ''}>${ICONS.person}</a>
     </nav>`;
   const pill = host.querySelector('.pill');
   const input = host.querySelector('#q');

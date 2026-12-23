@@ -16,11 +16,13 @@
   <header id="nav" class="topbar"></header>
   <main id="main">
     <h1 class="sr-only">Campus Arcade: alle Spiele</h1>
+    <p class="wall-sort" id="wall-sort" role="status" hidden></p>
     <ul class="wall" id="wall" aria-label="Spiele"></ul>
     <p class="wall-empty" id="wall-empty" hidden>Kein Spiel gefunden.</p>
     <p class="wall-foot">
       <span class="chip">Heute <b id="today">0</b> Punkte</span>
       <span class="chip">Diese Woche <b id="week">0</b> Punkte</span>
+      <span class="chip variety" id="variety"></span>
     </p>
   </main>
   <script>addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });</script>

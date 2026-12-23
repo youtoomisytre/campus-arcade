@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3B1F5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GROSSPUTZ</title>
+<meta name="description" content="Ein Finger. Ein Campus. Sehr viel Dreck.">
+<meta property="og:title" content="GROSSPUTZ">
+<meta property="og:description" content="Ein Finger. Ein Campus. Sehr viel Dreck.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B2A86'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23F5B81C' stroke-width='2.5' stroke-dasharray='6 4'/%3E%3Cpath d='M20 27 14 12q9 0 14 11M44 27l6-15q-9 0-14 11' fill='%23A49A9B'/%3E%3Cellipse cx='32' cy='39' rx='20' ry='16' fill='%23BDB3B2'/%3E%3Ccircle cx='25' cy='36' r='3.2' fill='%231b1420'/%3E%3Ccircle cx='39' cy='36' r='3.2' fill='%231b1420'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #3B1F5B; overflow: hidden; }
+  #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #F3E6CF; pointer-events: none;
+    font: 700 15px/1.4 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; opacity: 0; animation: bootin .2s .3s forwards; z-index: 50; text-align: center; padding: 0 24px; }
+  #boot svg { width: 54px; animation: bob .7s ease-in-out infinite alternate; }
+  #boot.failed svg { animation: none; transform: rotate(98deg); }
+  @keyframes bootin { to { opacity: 1; } }
+  @keyframes bob { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+</style>
+  <script type="module" crossorigin src="./assets/index-DP8lqPgq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CM7MWFAS.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main id="stage">
+  <canvas id="game" aria-label="GROSSPUTZ"></canvas>
+  <div id="ui"></div>
+</main>
+<div id="boot" role="status"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M10 20Q32-12 54 20" fill="none" stroke="#1F5FA8" stroke-width="4"/><path d="M8 20h48l-6 34q-18 7-36 0z" fill="#2F86E0"/><ellipse cx="32" cy="20" rx="24" ry="7" fill="#F3E6CF"/><path d="M11 29q21 7 42 0" fill="none" stroke="#F3E6CF" stroke-width="2" stroke-dasharray="4 3"/></svg><span>Kübel wird gefüllt …</span></div>
+</body>
+</html>

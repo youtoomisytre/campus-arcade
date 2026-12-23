@@ -4,6 +4,9 @@
 
 export const TIER_POINTS = [10, 20, 35, 50, 70];
 export const TIER_NAMES = ['Bronze', 'Silber', 'Gold', 'Platin', 'Diamant'];
+export const PLAY_POINTS = 2; // a finished run without new stars or a new medal still gives this much ...
+export const PLAY_MAX = 10;   // ... at most this many times per game and day
+export const VARIETY = [{ games: 3, pts: 20, key: 'v3' }, { games: 5, pts: 50, key: 'v5' }]; // different games on one day
 export const KEY = 'arcade:v1';
 
 const TZ = 'Europe/Vienna';
@@ -94,7 +97,7 @@ export function weekEndsIn(now) {
 
 // ---------- game of the day ----------
 
-function hash32(str) {
+export function hash32(str) {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return h >>> 0;
@@ -189,11 +192,58 @@ function normState(s) {
     st.streak.n = Math.max(0, Math.floor(num(s.streak.n)));
     st.streak.last = typeof s.streak.last === 'string' ? s.streak.last : null;
   }
+  // Runs per day that got the points for just playing. Only present once there was one.
+  const plays = normPlays(s.plays);
+  if (plays) st.plays = plays;
+  const best = normBest(s);
+  if (best) st.best = best;
+  // The one-time hint at the name chip was shown (js/chip.js). Only present once it was.
+  if (s.hintSeen === true) st.hintSeen = true;
   // Results waiting for the server (section 7.6, js/online.js). Only present once something was queued.
   if (Array.isArray(s.outbox)) {
     st.outbox = s.outbox.filter(o => isObj(o) && isObj(o.msg) && typeof o.t === 'number' && Number.isFinite(o.t)).slice(-OUTBOX_MAX);
   }
   return st;
+}
+
+function normPlays(x) {
+  if (!isObj(x)) return null;
+  const out = {};
+  for (const d in x) {
+    if (!isObj(x[d])) continue;
+    out[d] = {};
+    for (const g in x[d]) out[d][g] = Math.max(0, Math.min(PLAY_MAX, Math.floor(num(x[d][g]))));
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+// Endless records per game: { tier: best medal ever (-1..4), score, day, dayScore } (score = record, dayScore = best run
+// of `day`). States from before 2026-12-23 have none: the medals are read back from the endless days and the history,
+// the scores behind them are unknown (null) until the next run.
+function normBest(s) {
+  const out = {};
+  const score = x => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : null);
+  if (isObj(s.best)) {
+    for (const g in s.best) {
+      const b = s.best[g];
+      if (!isObj(b)) continue;
+      out[g] = {
+        tier: Math.max(-1, Math.min(4, Math.floor(typeof b.tier === 'number' && Number.isFinite(b.tier) ? b.tier : -1))),
+        score: score(b.score), day: typeof b.day === 'string' ? b.day : null, dayScore: score(b.dayScore),
+      };
+    }
+  } else {
+    const medal = (g, tier) => {
+      if (typeof g !== 'string' || !(tier >= 0)) return;
+      if (!out[g]) out[g] = { tier: -1, score: null, day: null, dayScore: null };
+      out[g].tier = Math.max(out[g].tier, Math.min(4, Math.floor(tier)));
+    };
+    if (isObj(s.endless)) for (const d in s.endless) if (isObj(s.endless[d])) for (const g in s.endless[d]) medal(g, num(s.endless[d][g]));
+    if (Array.isArray(s.log)) for (const e of s.log) {
+      if (isObj(e) && e.kind === 'endless' && typeof e.text === 'string') medal(e.game, TIER_NAMES.indexOf(e.text.split(' ')[0]));
+    }
+  }
+  return Object.keys(out).length ? out : null;
 }
 
 function validMsg(msg, registry) {
@@ -218,7 +268,34 @@ function validMsg(msg, registry) {
 
 function ev(t, day, game, kind, pts, text) { return { t, day, game, kind, pts, text }; }
 
-// Applies one result message. Never mutates `state`; returns the input state and [] when nothing changes.
+// Books an endless run into the records (mutates the copy `s`). True when it was the best of the day or ever.
+function noteBest(s, g, score, tier, day) {
+  s.best = s.best || {};
+  const b = s.best[g] = s.best[g] || { tier: -1, score: null, day: null, dayScore: null };
+  let better = tier > b.tier;
+  b.tier = Math.max(b.tier, tier);
+  if (b.score === null || score > b.score) { b.score = score; better = true; }
+  // a result that arrives late (yesterday's, from the outbox) does not touch today's best
+  if (b.day === null || day > b.day) { b.day = day; b.dayScore = score; better = true; }
+  else if (b.day === day && score > b.dayScore) { b.dayScore = score; better = true; }
+  return better;
+}
+
+// Points for just playing stand in the history as one line per game and day, or they would push everything else out.
+function addToLog(log, events) {
+  const out = log.slice();
+  for (const e of events) {
+    const last = out[out.length - 1];
+    if (e.kind === 'play' && last && last.kind === 'play' && last.game === e.game && last.day === e.day) {
+      const runs = (Number.isInteger(last.runs) ? last.runs : 1) + 1;
+      out[out.length - 1] = { ...e, pts: num(last.pts) + e.pts, runs, text: `${runs} Runden gespielt` };
+    } else out.push(e);
+  }
+  return out.slice(-LOG_MAX);
+}
+
+// Applies one result message. Never mutates `state`; returns the input state and [] when nothing changes. A run can
+// change the state without points (a new record after the day's ten paid runs): compare the state, not the events.
 export function applyResult(state, msg, now, registry) {
   const none = { state, events: [] };
   try {
@@ -229,43 +306,57 @@ export function applyResult(state, msg, now, registry) {
     const g = game.id;
     const s = normState(JSON.parse(JSON.stringify(isObj(state) ? state : newState())));
     const events = [];
-    let base = 0;
+    const top = gameOfDay(day, registry) === g;
+    let base = 0, record = false;
 
     if (msg.mode === 'level') {
-      if (msg.won === false || msg.stars <= 0) return none;
       const prev = (s.stars[g] && s.stars[g][msg.level]) || 0;
-      const delta = Math.max(0, Math.min(3, msg.stars) - prev);
-      if (!delta) return none;
-      (s.stars[g] = s.stars[g] || {})[msg.level] = prev + delta;
-      base = 10 * delta;
-      events.push(ev(t, day, g, 'stars', base, delta === 1 ? '1 neuer Stern' : `${delta} neue Sterne`));
+      const delta = msg.won === false ? 0 : Math.max(0, Math.min(3, msg.stars) - prev);
+      if (delta) {
+        (s.stars[g] = s.stars[g] || {})[msg.level] = prev + delta;
+        base = 10 * delta;
+        events.push(ev(t, day, g, 'stars', base, delta === 1 ? '1 neuer Stern' : `${delta} neue Sterne`));
+      }
     } else if (msg.mode === 'endless') {
-      if (!Array.isArray(game.tiers)) return none;
       const tier = tierFor(msg.score, game.tiers);
-      if (tier < 0) return none;
       const prevT = s.endless[day] && typeof s.endless[day][g] === 'number' ? s.endless[day][g] : -1;
-      if (tier <= prevT) return none;
-      base = TIER_POINTS[tier] - (prevT >= 0 ? TIER_POINTS[prevT] : 0);
-      (s.endless[day] = s.endless[day] || {})[g] = tier;
-      events.push(ev(t, day, g, 'endless', base, `${TIER_NAMES[tier]} im Endlosmodus`));
+      if (tier > prevT) {
+        base = TIER_POINTS[tier] - (prevT >= 0 ? TIER_POINTS[prevT] : 0);
+        (s.endless[day] = s.endless[day] || {})[g] = tier;
+        events.push(ev(t, day, g, 'endless', base, `${TIER_NAMES[tier]} im Endlosmodus`));
+      }
+      record = noteBest(s, g, msg.score, tier, day);
     } else {
       return none; // 'free': no points
     }
 
-    // drop endless entries older than 2 days
-    const today = dayIndex(day);
-    for (const d of Object.keys(s.endless)) {
-      const i = dayIndex(d);
-      if (!Number.isFinite(i) || today - i > 2) delete s.endless[d];
+    // Every finished run counts for something: no new stars, no new medal, still a little, ten times a day per game.
+    if (!base) {
+      const n = (s.plays && s.plays[day] && s.plays[day][g]) || 0;
+      if (n < PLAY_MAX) {
+        s.plays = s.plays || {};
+        (s.plays[day] = s.plays[day] || {})[g] = n + 1;
+        base = PLAY_POINTS;
+        // One event also on the game's own day (doubled right here): two lines for 4 points would only fill the history.
+        events.push(ev(t, day, g, 'play', top ? base * 2 : base, 'Runde gespielt'));
+      } else if (!record) return none;
     }
+
+    // drop daily entries older than 2 days
+    const today = dayIndex(day);
+    for (const box of [s.endless, s.plays || {}]) for (const d of Object.keys(box)) {
+      const i = dayIndex(d);
+      if (!Number.isFinite(i) || today - i > 2) delete box[d];
+    }
+    if (!base) return { state: s, events };
 
     const firstToday = !s.days[day] || !(s.days[day].pts > 0);
     const rec = s.days[day] = s.days[day] || { pts: 0, games: {}, bonus: { v3: 0, v5: 0, streak: 0 } };
 
     let gamePts = base;
-    if (gameOfDay(day, registry) === g) {
+    if (top) {
       gamePts = base * 2;
-      events.push(ev(t, day, g, 'daily2x', base, 'Spiel des Tages: doppelt'));
+      if (events[0].kind !== 'play') events.push(ev(t, day, g, 'daily2x', base, 'Spiel des Tages: doppelt'));
     }
     rec.games[g] = (rec.games[g] || 0) + gamePts;
     rec.pts += gamePts;
@@ -282,16 +373,13 @@ export function applyResult(state, msg, now, registry) {
     }
 
     const played = Object.keys(rec.games).filter(k => rec.games[k] > 0).length;
-    if (played >= 3 && !rec.bonus.v3) {
-      rec.bonus.v3 = 20; rec.pts += 20;
-      events.push(ev(t, day, g, 'variety', 20, '3 verschiedene Spiele'));
-    }
-    if (played >= 5 && !rec.bonus.v5) {
-      rec.bonus.v5 = 50; rec.pts += 50;
-      events.push(ev(t, day, g, 'variety', 50, '5 verschiedene Spiele'));
+    for (const v of VARIETY) {
+      if (played < v.games || rec.bonus[v.key]) continue;
+      rec.bonus[v.key] = v.pts; rec.pts += v.pts;
+      events.push(ev(t, day, g, 'variety', v.pts, `${v.games} verschiedene Spiele`));
     }
 
-    s.log = s.log.concat(events).slice(-LOG_MAX);
+    s.log = addToLog(s.log, events);
     return { state: s, events };
   } catch {
     return none;
@@ -336,6 +424,29 @@ export function starsOf(state, gameId) {
   let n = 0;
   for (const l in lv) n += lv[l];
   return n;
+}
+
+// Endless record of a game: { tier, score, dayScore } (tier -1 = no medal, score null = unknown, dayScore = best run
+// of today or null).
+export function bestOf(state, gameId, now) {
+  const b = (normState(state).best || {})[gameId];
+  if (!b) return { tier: -1, score: null, dayScore: null };
+  return { tier: b.tier, score: b.score, dayScore: b.day === dayKey(now) ? b.dayScore : null };
+}
+
+// Different games with points today and the next bonus for it: { played, goal, pts }, goal 0 when both are earned.
+export function varietyOf(state, now) {
+  const rec = normState(state).days[dayKey(now)];
+  const played = rec ? Object.keys(rec.games).filter(k => rec.games[k] > 0).length : 0;
+  const next = VARIETY.find(v => played < v.games);
+  return { played, goal: next ? next.games : 0, pts: next ? next.pts : 0 };
+}
+
+// Days in a row with points; still alive when the last one was yesterday, otherwise 0.
+export function streakOf(state, now) {
+  const { n, last } = normState(state).streak;
+  const today = dayKey(now);
+  return last === today || last === prevDay(today) ? n : 0;
 }
 
 // ---------- nickname ----------
@@ -413,18 +524,3 @@ export function setNick(nick) {
     return s;
   } catch { return null; }
 }
-
-// ---------- leaderboard provider (local; a remote one can replace it later) ----------
-
-export const board = {
-  getBoard(period) {
-    try {
-      const p = ['day', 'week', 'month', 'all'].includes(period) ? period : 'week';
-      const s = load();
-      const pts = totals(s, Date.now())[p];
-      return Promise.resolve({ rows: [{ rank: 1, nick: s.nick, pts, me: true }], total: 1, remote: false });
-    } catch {
-      return Promise.resolve({ rows: [], total: 0, remote: false });
-    }
-  },
-};

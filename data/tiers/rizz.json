@@ -1,1 +1,1 @@
-{"tiers":[1500,4000,10000,20000,35000],"unit":"Punkte","note":"tools/sim.mjs --endless: half-Bot (50 % richtig) Median 2.100, perfekter reader-Bot Median 43.500; Diamant unter dem reader-Bot"}
+{"tiers":[2500,8000,20000,28000,36000],"unit":"Punkte","note":"2026-12-23, round 3 (tools/sim.mjs --endless, 400 seeds, medians): random 807, half 2884, average player 22106, careful reader 34050; gold = just below the average player, diamond = just above the reader. Same numbers in games/rizz/src/data/medals.js."}
