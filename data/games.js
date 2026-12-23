@@ -7,6 +7,12 @@ export const GAMES = [
   { id: 'schnitzel', name: 'Schnitzeltag', tag: 'Slice dich durchs Studium', path: '../../schnitzeltag/dist/index.html', saveKey: 'schnitzeltag.v1', side: 'light', size: 'big' },
   { id: 'turm', name: 'Turmbau zu WU', tag: 'Zehn Gebäude, eine Torte', path: '../turm/dist/index.html', saveKey: 'turm:save', side: 'light' },
   { id: 'putz', name: 'Großputz', tag: 'Der Campus wird sauber', path: '../putz/dist/index.html', saveKey: 'putz:save', side: 'light' },
+  { id: 'psst', name: 'PSST!', tag: 'Silent Disco in der Bib', path: '../psst/dist/index.html', saveKey: 'psst:save', side: 'dark', size: 'big' },
+  { id: 'tablett', name: 'Tablett!', tag: 'Zwölf Uhr in der Mensa', path: '../tablett/dist/index.html', saveKey: 'tablett:save', side: 'light' },
+  { id: 'loch', name: 'Budgetloch', tag: 'Was passt, fällt', path: '../loch/dist/index.html', saveKey: 'loch:save', side: 'light' },
+  { id: 'ebene', name: 'Ebene 8', tag: 'Alles normal? Weiter.', path: '../ebene/dist/index.html', saveKey: 'ebene:save', side: 'dark' },
+  { id: 'flug', name: 'Flugblatt', tag: 'Der Fünfer fliegt am besten', path: '../flug/dist/index.html', saveKey: 'flug:save', side: 'dark' },
+  { id: 'reihe', name: 'Reihe 7', tag: 'Alle wollen sitzen', path: '../reihe/dist/index.html', saveKey: 'reihe:save', side: 'dark' },
   { id: 'sardinen', name: 'U2 Sardinen', tag: 'Da geht noch wer rein', path: '../sardinen/dist/index.html', saveKey: 'sardinen:save.v1', side: 'dark' },
   { id: 'stock', name: '4. Stock', tag: 'Ein Platz in der Bib', path: '../stock/dist/index.html', saveKey: 'stock:save', side: 'dark' },
   { id: 'sparieren', name: 'Sparieren', tag: 'Lunch unter € 4,00', path: '../sparieren/dist/index.html', saveKey: 'sparieren:save', side: 'light' },
@@ -21,8 +27,6 @@ export const GAMES = [
 ];
 // Tiles shown greyed with a lock ("Bald"): games that are planned but not built.
 export const SOON = [
-  { id: 'soon1', name: 'Tablett!' },
-  { id: 'soon2', name: 'Budgetloch' },
-  { id: 'soon3', name: 'PSST!' },
+  { id: 'soon1', name: 'Wegweiser' },
 ];
 export const SITE = { name: 'CAMPUS ARCADE', lang: 'de' };
